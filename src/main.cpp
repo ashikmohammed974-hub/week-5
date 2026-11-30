@@ -1,23 +1,67 @@
-#include <arduino.h>
+#include <Arduino.h>
 
-
-
-// put function declarations here:
-float myFunction(float, float);
+// Function declarations
+int getIntFromUser(const char* message);
+float getFloatFromUser(const char* message);
+float add(float x, float y);
+float multiply(float x, float y);
 
 void setup() {
   Serial.begin(9600);
+  while (!Serial) {
+    ; // Wait for Serial Monitor to open
+  }
 }
 
 void loop() {
-float number1 = getNumberFromUser("Enter a number: ");
-  float number2 = getNumberFromUser("Enter another number: ");
-  float result = myFunction(number1, number2);
-  Serial.println(result);
-} 
+  Serial.println("\n--- Calculator Menu ---");
+  Serial.println("1. Addition (+)");
+  Serial.println("2. Multiplication (*)");
 
-// put function definitions here:
-float myFunction(float x, float y) {
+  int choice = getIntFromUser("Choose an option (1 or 2): ");
+
+  if (choice == 1) {
+    float number1 = getFloatFromUser("Enter first number: ");
+    float number2 = getFloatFromUser("Enter second number: ");
+    float result = add(number1, number2);
+    Serial.println("The result is: " + String(result));
+  } else if (choice == 2) {
+    float number1 = getFloatFromUser("Enter first number: ");
+    float number2 = getFloatFromUser("Enter second number: ");
+    float result = multiply(number1, number2);
+    Serial.println("The result is: " + String(result));
+  } else {
+    Serial.println("Invalid choice! Please enter 1 or 2.");
+  }
+}
+
+// Function definitions
+float add(float x, float y) {
+  return x + y;
+}
+
+float multiply(float x, float y) {
   return x * y;
-  Serial.println("The result is: " + String(result));
+}
+
+int getIntFromUser(const char* message) {
+  Serial.println(message);
+  while (Serial.available() == 0) {
+  }
+  int number = Serial.parseInt();
+  while (Serial.available() > 0) {
+    Serial.read(); // Clear leftover newline characters
+  }
+  return number;
+}
+
+float getFloatFromUser(const char* message) {
+  Serial.println(message);
+  while (Serial.available() == 0) {
+  }
+  float number = Serial.parseFloat();
+  while (Serial.available() > 0) {
+    Serial.read(); // Clear leftover newline characters
+  }
+  return number;
 }
